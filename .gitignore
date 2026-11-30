@@ -1,0 +1,17 @@
+# Données : jamais commitées, téléchargées par scripts/download_data.py
+data/
+*.csv
+*.parquet
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Divers
+.DS_Store
+.streamlit/secrets.toml
