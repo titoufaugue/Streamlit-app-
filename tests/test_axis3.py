@@ -24,15 +24,15 @@ def test_task_matrix_base(pop26):
 
 def test_shortlist_real_data(pop26):
     s = set(ax.shortlist(pop26, 4)["label"])
-    assert {"Débogage et refactorisation", "Code dans un domaine connu", "Écriture de tests"} <= s
+    assert {"Debugging and refactoring", "Code in a familiar area", "Writing tests"} <= s
 
 
 def test_security_most_wanted(pop26):
     d = ax.deployment_map(pop26)
-    assert d.sort_values("more", ascending=False)["label"].iloc[0] == "Sécurité (détection, correction)"
+    assert d.sort_values("more", ascending=False)["label"].iloc[0] == "Security (finding, fixing)"
 
 
 def test_phase_usefulness_excludes_not_applicable(pop26):
     t = ax.phase_usefulness(pop26).set_index("phase")
-    assert t.loc["Conception", "base"] == 339 - 83
+    assert t.loc["Design", "base"] == 339 - 83
     assert t["share"].between(0, 1).all()

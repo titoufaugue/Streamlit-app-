@@ -8,7 +8,9 @@
    figure 2 (49 % ne font confiance que s'ils peuvent vérifier) ; figure 3 (code plausible mais faux) ; recommandation B.
 3. **Axe 2 en direct (2 min)** : bascule « brute » → 22 % → 54 % ; expliquer les 301 non-utilisateurs de 2025 ;
    revenir à « harmonisée » → 32,5 % → 61 %. Puis le paradoxe : ceux qui font le plus confiance vérifient le moins.
-4. **Filtre global (30 s)** : passer en Allemagne, montrer que tout se met à jour, puis « Réinitialiser ».
+4. **Filtre global (30 s)** : passer en Allemagne (« Country of residence »), montrer que tout se met à jour, puis « Reset filters ».
+
+L'app et les docs sont en anglais ; ce guide reste en français pour la préparation du groupe.
 
 ## Ce que chacun doit savoir expliquer
 
@@ -32,11 +34,11 @@
 | Changer le seuil | `src/soai/config.py` | `MIN_N = 50` |
 | Changer la couleur d'accent | `src/soai/config.py` | `ACCENT = "#1F77B4"` (et `primaryColor` dans `.streamlit/config.toml`) |
 | Ajouter un pays au choix | `ui/state.py` | ajouter le nom anglais dans `COUNTRY_CHOICES` (+ libellé dans `population.COUNTRY_LABELS`) |
-| Ajouter une ventilation | `src/soai/population.py` | ajouter `"Formation": "Education"` dans `BREAKDOWNS` : elle apparaît dans tous les « explorer librement » |
+| Ajouter une ventilation | `src/soai/population.py` | ajouter `"Education": "Education"` dans `BREAKDOWNS` : elle apparaît dans tous les « Explore freely » |
 | Modifier un titre-constat | la page concernée | changer la chaîne passée à `charts.barh_claim(...)` |
-| Activer le zoom ESN | barre latérale | « Secteur (2026) » → « ESN uniquement » |
+| Activer le zoom ESN | barre latérale | « Industry (2026) » → « IT services firms only (exploratory) » |
 | Afficher les groupes masqués autrement | `ui/components.py` | `masked_groups_notice` |
-| Changer le nombre de tâches de la liste courte | `pages/3_Usages_et_taches.py` | `ax.shortlist(pop26, k=3)` |
+| Changer le nombre de tâches de la liste courte | `pages/3_Uses_and_tasks.py` | `ax.shortlist(pop26, k=3)` |
 
 ## Questions pièges probables
 

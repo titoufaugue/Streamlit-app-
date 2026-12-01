@@ -13,7 +13,7 @@ COUNTRY_CHOICES = [
     "United States of America", "Spain", "Italy", "Netherlands", "Belgium",
     "Switzerland", "Canada", "Poland", "India",
 ]
-INDUSTRY_CHOICES = {"Tous les secteurs": None, "ESN uniquement (exploratoire)": config.ESN_INDUSTRY}
+INDUSTRY_CHOICES = {"All industries": None, "IT services firms only (exploratory)": config.ESN_INDUSTRY}
 
 DEFAULTS = {
     "countries": config.DEFAULT_COUNTRIES,
@@ -46,29 +46,29 @@ def sidebar_filters() -> dict:
     with st.sidebar:
         st.header("Population")
         countries = st.multiselect(
-            "Pays de résidence", COUNTRY_CHOICES, default=list(st.session_state["countries"]),
+            "Country of residence", COUNTRY_CHOICES, default=list(st.session_state["countries"]),
             format_func=_label, key=f"countries_{v}",
-            help="France par défaut. Ajoutez des pays pour un benchmark.")
+            help="France by default. Add countries for a benchmark.")
         statuses = st.multiselect(
-            "Statut", list(config.ACTIVE_STATUSES), default=list(st.session_state["statuses"]),
+            "Status", list(config.ACTIVE_STATUSES), default=list(st.session_state["statuses"]),
             format_func=lambda s: population.STATUS_LABELS[s].capitalize(), key=f"statuses_{v}")
         inv = {val: k for k, val in INDUSTRY_CHOICES.items()}
         ind_label = st.radio(
-            "Secteur (2026)", list(INDUSTRY_CHOICES),
+            "Industry (2026)", list(INDUSTRY_CHOICES),
             index=list(INDUSTRY_CHOICES).index(inv[st.session_state["industry"]]), key=f"industry_{v}",
-            help="Zoom ESN exploratoire : petits effectifs, pas d'équivalent en 2025.")
-        compare = st.checkbox("Comparer avec 2025 (harmonisé)", value=st.session_state["compare_2025"],
+            help="Exploratory IT services zoom: small numbers, no 2025 equivalent.")
+        compare = st.checkbox("Compare with 2025 (harmonized)", value=st.session_state["compare_2025"],
                               key=f"compare_{v}")
-        if st.button("Réinitialiser les filtres", width="stretch"):
+        if st.button("Reset filters", width="stretch"):
             reset_filters()
             st.rerun()
-        st.caption(f"Groupes de moins de {config.MIN_N} répondants masqués.")
+        st.caption(f"Groups with fewer than {config.MIN_N} respondents are hidden.")
 
     if not countries:
-        st.sidebar.warning("Aucun pays choisi : retour à la France.")
+        st.sidebar.warning("No country selected: back to France.")
         countries = list(config.DEFAULT_COUNTRIES)
     if not statuses:
-        st.sidebar.warning("Aucun statut choisi : retour aux deux statuts.")
+        st.sidebar.warning("No status selected: back to both statuses.")
         statuses = list(config.ACTIVE_STATUSES)
 
     st.session_state["countries"] = tuple(countries)

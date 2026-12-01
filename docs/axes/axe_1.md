@@ -1,52 +1,52 @@
-# Axe 1 · Adoption et intensité (M1)
+# Axis 1 · Adoption and intensity (M1)
 
-**Arbitrage 1 de Claire :** licences pour les 2 000 développeurs (A) ou ciblage par profil avec montée en charge (B) ?
-**Question :** quels profils utilisent déjà l'IA chaque jour, lesquels restent à l'écart, par qui commencer ?
+**Claire's decision 1:** licenses for all 2,000 developers (A) or targeting by profile with a gradual ramp-up (B)?
+**Question:** which profiles already use AI every day, which are left behind, who should come first?
 
-## Ce que dit l'axe (2026, développeurs en activité résidant en France)
+## What the axis says (2026, working developers living in France)
 
-| Constat | Chiffre | Base |
+| Finding | Figure | Base |
 |---|---|---|
-| Utilisent au moins un outil d'IA au travail | 77,5 % (2025 : 72,1 %, harmonisé) | 497 répondants à `AISelect` (1 087 en 2025) |
-| … mais l'utilisent chaque jour | 56,7 % | 497 |
-| Assistants de code / chat généraliste / agents / outils internes | 62,8 % / 53,5 % / 18,3 % / 14,9 % | 497 (choix multiples) |
-| Usage quotidien : 0-2 ans d'expérience vs 21 ans et + | 42 % vs 66 % | 36 et 98 |
-| Usage quotidien : organisations de 10 000 et + vs 20-99 | 42 % vs 61 % | 66 et 98 |
-| Utilisateurs quotidiens qui y passent 2 h ou plus par jour | 51 % | 280 (`AIDaily`) |
-| France vs Allemagne / États-Unis / Espagne | 77 % vs 86 % / 82 % / 91 % | 497 ; 1 299 ; 3 068 ; 287 |
+| Use at least one AI tool at work | 77.5% (2025: 72.1%, harmonized) | 497 respondents to `AISelect` (1,087 in 2025) |
+| … but use it every day | 56.7% | 497 |
+| Coding assistants / general-purpose chat / agents / internal tools | 62.8% / 53.5% / 18.3% / 14.9% | 497 (multi-select) |
+| Daily use: 0-2 years of experience vs 21+ years | 42% vs 66% | 36 and 98 |
+| Daily use: organizations of 10,000+ vs 20-99 | 42% vs 61% | 66 and 98 |
+| Daily users who spend 2 h or more a day with AI | 51% | 280 (`AIDaily`) |
+| France vs Germany / United States / Spain | 77% vs 86% / 82% / 91% | 497; 1,299; 3,068; 287 |
 
-**Recommandation (option B) :** l'adoption varie peu selon le profil (64 % à 86 %), l'usage quotidien beaucoup.
-Étendre les licences par vagues en partant des profils déjà quotidiens (seniors, architectes), et accompagner les
-juniors, chez qui l'usage quotidien est le plus faible.
+**Recommendation (option B):** adoption varies little across profiles (64% to 86%), daily use a lot. Roll out
+licenses in waves, starting with the profiles that already use AI daily (senior developers, architects), and coach
+junior developers, who have the lowest daily use.
 
 ## Code
 
-| Fonction (`src/soai/axes/adoption.py`) | Rôle |
+| Function (`src/soai/axes/adoption.py`) | Role |
 |---|---|
-| `daily_user(pop)` | Au moins un outil « Daily » dans `AIFreq_1..4` ; NA si pas de réponse à `AISelect` |
-| `adoption_by_tool(pop)` | Part par type d'outil, base = répondants à `AISelect` |
-| `adoption_rate_by(pop, by, tool=None)` | Adoption + usage quotidien par groupe, Wilson, groupes < 30 masqués |
-| `frequency_by_tool(pop)` | Fréquence par type d'outil, parmi ses utilisateurs |
-| `daily_hours(pop)`, `tool_count_distribution(pop)` | Intensité (heures/jour, nombre d'outils borné 0-30) |
-| `adoption_benchmark(raw, countries)` | Même population, autres pays |
-| `adoption_compare(pop25, pop26)` | `uses_ai` harmonisé 2025 → 2026 |
-| `priority_profiles(pop, by)` | Profils classés par usage quotidien, écart adoption − quotidien |
+| `daily_user(pop)` | At least one tool used "Daily" in `AIFreq_1..4`; NA if `AISelect` was not answered |
+| `adoption_by_tool(pop)` | Share per type of tool, base = `AISelect` respondents |
+| `adoption_rate_by(pop, by, tool=None)` | Adoption + daily use per group, Wilson, groups < 30 hidden |
+| `frequency_by_tool(pop)` | Frequency per type of tool, among its users |
+| `daily_hours(pop)`, `tool_count_distribution(pop)` | Intensity (hours per day, number of tools capped 0-30) |
+| `adoption_benchmark(raw, countries)` | Same population, other countries |
+| `adoption_compare(pop25, pop26)` | Harmonized `uses_ai` 2025 → 2026 |
+| `priority_profiles(pop, by)` | Profiles ranked by daily use, adoption − daily gap |
 
-**Page `pages/1_Adoption.py`** — filtres propres : ventilation (`ax1_dim`), type d'outil (`ax1_tool`), pays du benchmark
-(`ax1_bench`). Figures : F1 types d'outils (barres) ; F2 adoption vs quotidien par profil (haltères) ; F3 intensité
-(heures, nombre d'outils, fréquence par outil) ; F4 benchmark pays ; F5 2025 → 2026 ; explorer librement.
+**Page `pages/1_Adoption.py`**: axis filters: breakdown (`ax1_dim`), type of tool (`ax1_tool`), benchmark
+countries (`ax1_bench`). Charts: F1 types of tools (bars); F2 adoption vs daily use by profile (dumbbell);
+F3 intensity (hours, number of tools, frequency per tool); F4 country benchmark; F5 2025 → 2026; explore freely.
 
-**Tests `tests/test_axis1.py`** : NA de `daily_user`, base 497, masquage, quotidien ⊂ utilisateurs, benchmark.
+**Tests `tests/test_axis1.py`**: NA in `daily_user`, base 497, hidden groups, daily ⊂ users, benchmark.
 
-## Décisions propres à l'axe
+## Axis-specific decisions
 
-- « Usage quotidien » = au moins un type d'outil coché « Daily ». Base = répondants à `AISelect` : une personne sans
-  « Daily » compte comme non quotidienne (les `AIFreq` ne sont posées qu'aux utilisateurs de chaque outil).
-- Nombre d'outils regroupé en 0 / 1 / 2 / 3 / 4 / 5 et + (queue très fine au-delà de 5).
-- Benchmark : mêmes filtres de population, seul le pays change.
+- "Daily use" = at least one type of tool ticked "Daily". Base = `AISelect` respondents: a person without any
+  "Daily" counts as not a daily user (`AIFreq` is only asked to the users of each tool).
+- Number of tools grouped as 0 / 1 / 2 / 3 / 4 / 5+ (very thin tail above 5).
+- Benchmark: same population filters, only the country changes.
 
-## À savoir expliquer à l'oral
+## To be able to explain in the oral defense
 
-Pourquoi l'adoption seule ne suffit pas à cibler (elle est haute partout) ; pourquoi la base de l'usage quotidien est
-`AISelect` ; pourquoi « Front-end & mobile » et « Data & IA » sont masqués (n = 21 et 29) ; la réserve sur `uses_ai`
-(2025 : fréquence ; 2026 : types d'outils ; non-réponse plus forte).
+Why adoption alone cannot be used for targeting (it is high everywhere); why the base for daily use is `AISelect`;
+why "Front-end & mobile" and "Data & AI" are hidden (n = 21 and 29); the caveat on `uses_ai` (2025: frequency;
+2026: types of tools; higher non-response).

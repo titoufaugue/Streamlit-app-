@@ -32,4 +32,4 @@ def test_trust_vs_verification_paradox(pop26):
 
 
 def test_costly_errors_top(pop26):
-    assert ax.costly_errors(pop26)["label"].iloc[0] == "Code plausible mais faux"
+    assert ax.costly_errors(pop26)["label"].iloc[0] == "Plausible but wrong code"

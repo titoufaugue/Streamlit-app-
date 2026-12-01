@@ -13,21 +13,21 @@ SENTIMENT_MAP: dict[int, dict[str, str]] = {
     2025: {
         "Very favorable": "Favorable",
         "Favorable": "Favorable",
-        "Indifferent": "Neutre",
-        "Unfavorable": "Défavorable",
-        "Very unfavorable": "Défavorable",
+        "Indifferent": "Neutral",
+        "Unfavorable": "Unfavorable",
+        "Very unfavorable": "Unfavorable",
         # "Unsure" -> exclu (NA)
     },
     2026: {
         "Very favorable": "Favorable",
         "Somewhat favorable": "Favorable",
-        "Neutral": "Neutre",
-        "Somewhat unfavorable": "Défavorable",
-        "Very unfavorable": "Défavorable",
+        "Neutral": "Neutral",
+        "Somewhat unfavorable": "Unfavorable",
+        "Very unfavorable": "Unfavorable",
         # "Not sure" -> exclu (NA)
     },
 }
-SENTIMENT_ORDER = ["Favorable", "Neutre", "Défavorable"]
+SENTIMENT_ORDER = ["Favorable", "Neutral", "Unfavorable"]
 
 # --- Capacité perçue sur les tâches complexes (libellés identiques 2025/2026)
 COMPLEX_POSITIVE: tuple[str, ...] = (

@@ -1,33 +1,31 @@
-"""Tableau de bord principal : UN message pour Claire Lefèvre (CTO d'Altaïs Conseil).
+"""Main dashboard: ONE message for Claire Lefèvre (CTO of Altaïs Conseil).
 
-Arc : hook (adoption) -> insight (capacité perçue x2) -> aha (avis en baisse, confiance
-conditionnelle, code plausible mais faux) -> action (option B : vérification + formation,
-licences par profil).
+Arc: hook (adoption) -> insight (perceived capability x2) -> aha (falling sentiment, conditional
+trust, plausible but wrong code) -> action (option B: verification + training, licenses by profile).
 """
 import streamlit as st
 
-import ui  # noqa: F401  (ajoute src/ au chemin si besoin)
+import ui  # noqa: F401  (adds src/ to the import path if needed)
 from soai import charts, config
 from soai.axes import dashboard as db
 from ui import cache, components, state
 
-st.set_page_config(page_title="IA & développeurs en France · Altaïs", layout="wide")
+st.set_page_config(page_title="AI & developers in France · Altaïs", layout="wide")
 f = state.sidebar_filters()
 pop26 = cache.get_population(2026, f["countries"], f["statuses"], f["industry"])
 show25 = f["compare_2025"] and f["industry"] is None
 pop25 = cache.get_population(2025, f["countries"], f["statuses"]) if show25 else None
 
-st.title("L'IA paraît deux fois plus capable, mais séduit moins : financer la vérification avant les licences")
+st.title("AI looks twice as capable but wins fewer fans: fund verification before licenses")
 st.markdown(
-    "**Pour Claire Lefèvre, CTO d'Altaïs Conseil · comité de direction du 14 janvier 2027 · "
-    "« Plan IA Delivery 2027 »**  \n"
-    "*Benchmark externe : ce que des développeurs français déclarent faire et penser de l'IA.*")
+    "**For Claire Lefèvre, CTO of Altaïs Conseil · executive committee, 14 January 2027 · "
+    "\"AI Delivery Plan 2027\"**  \n"
+    "*External benchmark: what French developers say they do with AI, and what they think of it.*")
 components.population_banner(pop26, 2026, f["label_2026"])
 if pop25 is not None:
-    st.caption(f"Comparaison : {f['label_2025']} · 2025 · n = {len(pop25):,}".replace(",", " ")
-               + " · règles dans HARMONISATION.md.")
+    st.caption(f"Comparison: {f['label_2025']} · 2025 · n = {len(pop25):,} · rules in HARMONISATION.md.")
 elif f["industry"] is not None:
-    st.caption("Zoom ESN actif : pas de comparaison 2025 (pas de catégorie équivalente en 2025).")
+    st.caption("IT services zoom active: no 2025 comparison (no equivalent category in 2025).")
 
 k = db.kpis(pop25, pop26)
 
@@ -47,98 +45,98 @@ def _delta(table):
 c1, c2, c3, c4 = st.columns(4)
 with c1:
     r = _row(k["uses_ai"], 2026)
-    components.kpi("Utilisent au moins un outil d'IA au travail", f"{r['share']:.0%}", r["base"],
-                   "Parmi les répondants à la question AISelect. 2025 : AISelect commence par « Yes ».",
+    components.kpi("Use at least one AI tool at work", f"{r['share']:.0%}", r["base"],
+                   "Among respondents to the AISelect question. 2025: AISelect starts with \"Yes\".",
                    _delta(k["uses_ai"]))
 with c2:
     r = _row(k["complex"], 2026)
-    components.kpi("Jugent l'IA bonne sur les tâches complexes", f"{r['share']:.0%}", r["base"],
-                   "Utilisateurs d'IA, hors « je ne sais pas » (harmonisé).", _delta(k["complex"]))
+    components.kpi("Rate AI good at complex tasks", f"{r['share']:.0%}", r["base"],
+                   "AI users, excluding \"I don't know\" (harmonized).", _delta(k["complex"]))
 with c3:
     r = _row(k["favorable"], 2026)
-    components.kpi("Ont un avis favorable sur l'IA", f"{r['share']:.0%}", r["base"],
-                   "Utilisateurs d'IA, avis en 3 classes harmonisées, hors « pas sûr ».", _delta(k["favorable"]))
+    components.kpi("Feel favorable toward AI", f"{r['share']:.0%}", r["base"],
+                   "AI users, sentiment in 3 harmonized classes, excluding \"not sure\".", _delta(k["favorable"]))
 with c4:
     v = k["verify"]
-    components.kpi("Ne s'y fient que s'ils peuvent vérifier", f"{v['share']:.0%}", v["base"],
-                   "AITrust 2026 : « I trust it when I can easily verify the output ». Non comparable à 2025.",
-                   "non comparable à 2025")
+    components.kpi("Only trust it if they can verify", f"{v['share']:.0%}", v["base"],
+                   "AITrust 2026: \"I trust it when I can easily verify the output\". Not comparable to 2025.",
+                   "not comparable to 2025")
 
 st.divider()
 left, right = st.columns([1.1, 1])
 with left:
-    st.subheader("1 · Capacité perçue en hausse, adhésion en baisse")
+    st.subheader("1 · Perceived capability up, buy-in down")
     cmp = db.capability_vs_sentiment(k)
     if not cmp.empty:
-        note = charts.source_note("2025 et 2026", f["label_2026"],
+        note = charts.source_note("2025 and 2026", f["label_2026"],
                                   f"{cmp['n2025'].min()}-{cmp['n2025'].max()} (2025), "
                                   f"{cmp['n2026'].min()}-{cmp['n2026'].max()} (2026)",
-                                  "harmonisé (HARMONISATION.md)")
+                                  "harmonized (HARMONISATION.md)")
         fig = charts.dumbbell(cmp, "indicator", "y2025", "y2026",
-                              "Chez les utilisateurs, la capacité perçue a presque doublé, mais l'avis favorable recule",
+                              "Among AI users, perceived capability nearly doubled, but favorable sentiment fell",
                               note, "2025", "2026")
         components.show_figure(fig)
     else:
-        st.info("Cochez « Comparer avec 2025 » (hors zoom ESN) pour voir l'évolution.")
+        st.info("Tick \"Compare with 2025\" (outside the IT services zoom) to see the trend.")
 with right:
-    st.subheader("2 · Une confiance conditionnelle")
+    st.subheader("2 · Conditional trust")
     t = db.trust_table(pop26)
     fig = charts.barh_claim(t, "label", "share",
-                            "La moitié des utilisateurs ne se fient à l'IA que s'ils peuvent vérifier le résultat",
+                            "Half of AI users only trust AI if they can verify the output",
                             charts.source_note(2026, f["label_2026"], int(t["base"].iloc[0]), "AITrust"),
                             highlight=db.TRUST_FR[db.VERIFY])
     components.show_figure(fig)
 
-st.subheader("3 · Ce qu'ils craignent : du code plausible mais faux")
+st.subheader("3 · What they fear: plausible but wrong code")
 t = db.costly_errors_table(pop26)
 fig = charts.barh_claim(t, "label", "share",
-                        "« Code plausible mais faux » : l'erreur d'IA jugée la plus coûteuse",
+                        "\"Plausible but wrong code\": the AI error rated the most costly",
                         charts.source_note(2026, f["label_2026"], int(t["base"].iloc[0]),
-                                           "Disruption, choix multiples (total > 100 %)"),
-                        highlight=["Code plausible mais faux", "Code généré difficile à relire"])
+                                           "Disruption, multi-select (total > 100%)"),
+                        highlight=["Plausible but wrong code", "Hard-to-review generated code"])
 components.show_figure(fig)
 
 st.divider()
-st.subheader("Recommandation pour le comité du 14 janvier : voter l'option B")
+st.subheader("Recommendation for the 14 January committee: vote for option B")
 st.success(
-    "1. **Financer d'abord la vérification** : revue renforcée du code généré et tests obligatoires sur les "
-    "projets clients (arbitrage 2).  \n"
-    "2. **Former par les pairs** avec des référents IA par agence, en plus d'une charte (arbitrage 5).  \n"
-    "3. **Étendre les licences par profil**, avec montée en charge, plutôt que 2 000 licences d'un coup (arbitrage 1), "
-    "sur 3 à 5 tâches ciblées (arbitrage 3) et avec une option européenne pour les clients sensibles (arbitrage 4).")
+    "1. **Fund verification first**: stronger review of generated code and mandatory tests on "
+    "client projects (decision 2).  \n"
+    "2. **Train through peers**, with AI champions in each office, on top of a charter (decision 5).  \n"
+    "3. **Extend licenses by profile**, with a gradual ramp-up, rather than 2,000 licenses at once (decision 1), "
+    "on 3 to 5 targeted tasks (decision 3) and with a European option for sensitive clients (decision 4).")
 
-with st.expander("Brief pour Claire (1 page)"):
+with st.expander("Brief for Claire (1 page)"):
     st.markdown(f"""
-**L'IA paraît deux fois plus capable, mais séduit moins : financer la vérification avant les licences.**
+**AI looks twice as capable but wins fewer fans: fund verification before licenses.**
 
-**En une phrase.** Les développeurs français interrogés utilisent déjà massivement l'IA et la jugent bien plus
-capable qu'en 2025, mais leur enthousiasme recule et leur confiance dépend de la possibilité de vérifier :
-la valeur viendra du dispositif de vérification et de formation, pas du nombre de licences.
+**In one sentence.** The French developers surveyed already use AI widely and rate it far more capable than
+in 2025, but their enthusiasm is falling and their trust depends on being able to verify: the value will come
+from the verification and training setup, not from the number of licenses.
 
-**Ce qu'on sait.**
-- Adoption : {_row(k['uses_ai'], 2026)['share']:.0%} des répondants de la population utilisent au moins un outil d'IA au travail (n = {int(_row(k['uses_ai'], 2026)['base'])}).
-- Capacité perçue sur les tâches complexes, chez les utilisateurs : {_row(k['complex'], 2026)['share']:.0%} la jugent bonne (n = {int(_row(k['complex'], 2026)['base'])}), contre 33 % en 2025.
-- Avis favorable des utilisateurs : {_row(k['favorable'], 2026)['share']:.0%} (n = {int(_row(k['favorable'], 2026)['base'])}), contre 72 % en 2025. Même recul en Allemagne, au Royaume-Uni et aux États-Unis.
-- {k['verify']['share']:.0%} ne font confiance que s'ils peuvent vérifier (n = {k['verify']['base']}) ; le « code plausible mais faux » est l'erreur la plus citée.
+**What we know.**
+- Adoption: {_row(k['uses_ai'], 2026)['share']:.0%} of respondents in the population use at least one AI tool at work (n = {int(_row(k['uses_ai'], 2026)['base'])}).
+- Perceived capability on complex tasks, among AI users: {_row(k['complex'], 2026)['share']:.0%} rate it good (n = {int(_row(k['complex'], 2026)['base'])}), vs 33% in 2025.
+- Favorable sentiment among AI users: {_row(k['favorable'], 2026)['share']:.0%} (n = {int(_row(k['favorable'], 2026)['base'])}), vs 72% in 2025. The same decline appears in Germany, the United Kingdom and the United States.
+- {k['verify']['share']:.0%} only trust AI if they can verify it (n = {k['verify']['base']}); "plausible but wrong code" is the most cited error.
 
-**Ce qu'on ne sait pas.** L'échantillon est volontaire et non représentatif ; on mesure des déclarations,
-pas la productivité ni la qualité réelle ; la non-réponse progresse en 2026 ; la formulation de l'avis change.
+**What we don't know.** The sample is made of volunteers and is not representative; we measure statements,
+not actual productivity or quality; non-response rises in 2026; the sentiment wording changes.
 
-**Recommandations.** Option B sur les 5 arbitrages : vérification (revue + tests), formation par les pairs et référents,
-licences par profil, tâches ciblées, option européenne. Chaque axe détaille son arbitrage.
+**Recommendations.** Option B on all 5 decisions: verification (review + tests), peer training and AI champions,
+licenses by profile, targeted tasks, a European option. Each axis details its decision.
 
-**Source et méthode.** {config.SOURCE} 2025 et 2026, développeurs en activité résidant en France ; comparaisons
-harmonisées (HARMONISATION.md) ; intervalles de Wilson à 95 % ; groupes de moins de {config.MIN_N} masqués.
+**Source and method.** {config.SOURCE} 2025 and 2026, working developers living in France; harmonized
+comparisons (HARMONISATION.md); 95% Wilson intervals; groups with fewer than {config.MIN_N} respondents hidden.
 """)
 
-st.subheader("Préparer chaque arbitrage : les 5 axes")
+st.subheader("Preparing each decision: the 5 axes")
 cols = st.columns(5)
 links = [
-    ("pages/1_Adoption.py", "1 · Adoption", "Qui équiper en premier ?"),
-    ("pages/2_Capacite_et_confiance.py", "2 · Confiance", "Faut-il imposer revue et tests ?"),
-    ("pages/3_Usages_et_taches.py", "3 · Tâches", "Sur quelles tâches pousser l'IA ?"),
-    ("pages/4_Outils_et_modeles.py", "4 · Outils", "Quel outil, et Mistral AI ?"),
-    ("pages/5_Organisation_et_adhesion.py", "5 · Organisation", "Charte seule ou formation ?"),
+    ("pages/1_Adoption.py", "1 · Adoption", "Who should be equipped first?"),
+    ("pages/2_Capability_and_trust.py", "2 · Trust", "Require review and tests?"),
+    ("pages/3_Uses_and_tasks.py", "3 · Tasks", "Which tasks to push AI on?"),
+    ("pages/4_Tools_and_models.py", "4 · Tools", "Which tool, and Mistral AI?"),
+    ("pages/5_Organization_and_buy_in.py", "5 · Organization", "Charter alone or training?"),
 ]
 for col, (path, label, question) in zip(cols, links):
     with col:

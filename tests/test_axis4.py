@@ -10,16 +10,16 @@ def test_admiration_denominator_is_users():
         "AICodeAgentAdmired": ["A", None, "A", "A"],   # la 3e admire A sans l'avoir utilisé : ignorée
         "AICodeAgentWantToUseNext6Months": [None] * 4,
     })
-    t = ax.admiration_rate(df, "Assistants de code", min_n=1).set_index("answer")
+    t = ax.admiration_rate(df, "Coding assistants", min_n=1).set_index("answer")
     assert t.loc["A", "base"] == 2 and t.loc["A", "share"] == 0.5
     assert t.loc["B", "share"] == 0.0
 
 
 def test_admiration_masks_small_tools(pop26):
-    t = ax.admiration_rate(pop26, "Assistants de code")
+    t = ax.admiration_rate(pop26, "Coding assistants")
     assert (t["base"] >= 30).all()
     assert any(m.startswith("Gemini Code Assist") for m in t.attrs["masked_groups"])
-    assert ax.admiration_rate(pop26, "Frameworks d'agents (petit n)").empty
+    assert ax.admiration_rate(pop26, "Agent frameworks (small n)").empty
 
 
 def test_mistral_france_vs_benchmark(raw26):

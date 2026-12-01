@@ -8,26 +8,26 @@ import pandas as pd
 from soai import config, metrics, population
 
 TOOL_FR: dict[str, str] = {
-    "AI coding assistants or coding agents": "Assistants de code",
-    "General-purpose AI chat tools": "Chat généraliste",
-    "AI agents or automated workflows": "Agents ou workflows automatisés",
-    "Internal AI tools built by my company": "Outils internes de l'entreprise",
+    "AI coding assistants or coding agents": "Coding assistants",
+    "General-purpose AI chat tools": "General-purpose chat",
+    "AI agents or automated workflows": "Agents or automated workflows",
+    "Internal AI tools built by my company": "Internal company tools",
 }
 FREQ_COLUMNS: dict[str, str] = {   # AIFreq_i <-> type d'outil (sous-question du schéma)
-    "AIFreq_1": "Assistants de code",
-    "AIFreq_2": "Chat généraliste",
-    "AIFreq_3": "Agents ou workflows automatisés",
-    "AIFreq_4": "Outils internes de l'entreprise",
+    "AIFreq_1": "Coding assistants",
+    "AIFreq_2": "General-purpose chat",
+    "AIFreq_3": "Agents or automated workflows",
+    "AIFreq_4": "Internal company tools",
 }
 FREQ_ORDER = ["Daily", "Weekly", "Monthly or Infrequent"]
-FREQ_FR = {"Daily": "Chaque jour", "Weekly": "Chaque semaine", "Monthly or Infrequent": "Chaque mois ou moins"}
+FREQ_FR = {"Daily": "Daily", "Weekly": "Weekly", "Monthly or Infrequent": "Monthly or less"}
 DAILY_ORDER = ["<1 hour and not every day", "<1 hour every day", "1-2 hours/day", "2-4 hours/day", "4+ hours/day"]
 DAILY_FR = {
-    "<1 hour and not every day": "< 1 h, pas tous les jours",
-    "<1 hour every day": "< 1 h par jour",
-    "1-2 hours/day": "1-2 h par jour",
-    "2-4 hours/day": "2-4 h par jour",
-    "4+ hours/day": "4 h et + par jour",
+    "<1 hour and not every day": "< 1 h, not every day",
+    "<1 hour every day": "< 1 h a day",
+    "1-2 hours/day": "1-2 h a day",
+    "2-4 hours/day": "2-4 h a day",
+    "4+ hours/day": "4+ h a day",
 }
 
 
@@ -96,8 +96,8 @@ def daily_hours(pop: pd.DataFrame) -> pd.DataFrame:
 def tool_count_distribution(pop: pd.DataFrame) -> pd.DataFrame:
     """Nombre d'outils d'IA utilisés par semaine (borné 0-30), regroupé 0 / 1 / 2 / 3 / 4 / 5 et +."""
     s = pop["ai_tool_count"].dropna().astype(int)
-    labels = s.clip(upper=5).map(lambda x: "5 et +" if x >= 5 else str(x))
-    order = ["0", "1", "2", "3", "4", "5 et +"]
+    labels = s.clip(upper=5).map(lambda x: "5+" if x >= 5 else str(x))
+    order = ["0", "1", "2", "3", "4", "5+"]
     counts = labels.value_counts().reindex(order, fill_value=0)
     t = pd.DataFrame({"answer": order, "n": counts.values, "base": int(len(s))})
     t["share"] = t["n"] / t["base"]

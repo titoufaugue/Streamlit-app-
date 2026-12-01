@@ -16,4 +16,4 @@ def test_kpis_without_2025(pop26):
 
 def test_errors_top_is_plausible_wrong(pop26):
     t = db.costly_errors_table(pop26)
-    assert t["label"].iloc[0] == "Code plausible mais faux"
+    assert t["label"].iloc[0] == "Plausible but wrong code"

@@ -15,31 +15,31 @@ TRUST_ORDER = [
     "I do not trust it for most work tasks",
 ]
 VERIFY_FR: dict[str, str] = {
-    "Run it locally": "L'exécutent en local",
-    "Compare against codebase context": "Le comparent au code existant",
-    "Inspect tests/security implications": "Inspectent tests et sécurité",
-    "Read official docs": "Lisent la documentation officielle",
-    "Search Stack Overflow": "Cherchent sur Stack Overflow",
-    "Use as-is": "L'utilisent tel quel",
-    "Ask a coworker": "Demandent à un collègue",
+    "Run it locally": "Run it locally",
+    "Compare against codebase context": "Compare it with the existing code",
+    "Inspect tests/security implications": "Inspect tests and security",
+    "Read official docs": "Read the official docs",
+    "Search Stack Overflow": "Search Stack Overflow",
+    "Use as-is": "Use it as-is",
+    "Ask a coworker": "Ask a coworker",
 }
 NO_AI_VERIFY = "I do not use AI tools."
 AS_IS = "Use as-is"
 INSPECT = "Inspect tests/security implications"
 COMPLEX_FR: dict[str, str] = {
-    "Very well at handling complex tasks": "Très bonne",
-    "Good, but not great at handling complex tasks": "Bonne sans plus",
-    "Neither good or bad at handling complex tasks": "Ni bonne ni mauvaise",
-    "Bad at handling complex tasks": "Mauvaise",
-    "Very poor at handling complex tasks": "Très mauvaise",
-    harmonize.COMPLEX_EXCLUDE: "N'utilise pas pour ça / ne sait pas",
+    "Very well at handling complex tasks": "Very good",
+    "Good, but not great at handling complex tasks": "Good, not great",
+    "Neither good or bad at handling complex tasks": "Neither good nor bad",
+    "Bad at handling complex tasks": "Bad",
+    "Very poor at handling complex tasks": "Very poor",
+    harmonize.COMPLEX_EXCLUDE: "Not used for this / don't know",
 }
 AIACC_FR: dict[str, str] = {
-    "Highly trust": "Confiance élevée",
-    "Somewhat trust": "Plutôt confiance",
-    "Neither trust nor distrust": "Ni confiance ni défiance",
-    "Somewhat distrust": "Plutôt défiance",
-    "Highly distrust": "Forte défiance",
+    "Highly trust": "Highly trust",
+    "Somewhat trust": "Somewhat trust",
+    "Neither trust nor distrust": "Neither trust nor distrust",
+    "Somewhat distrust": "Somewhat distrust",
+    "Highly distrust": "Highly distrust",
 }
 
 

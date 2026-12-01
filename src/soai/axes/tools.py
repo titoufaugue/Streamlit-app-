@@ -8,30 +8,30 @@ import pandas as pd
 from soai import config, harmonize, metrics, population
 
 CATEGORIES: dict[str, dict[str, str]] = {
-    "Assistants de code": {"used": "AICodeAgentHaveWorkedWith", "want": "AICodeAgentWantToUseNext6Months",
+    "Coding assistants": {"used": "AICodeAgentHaveWorkedWith", "want": "AICodeAgentWantToUseNext6Months",
                            "admired": "AICodeAgentAdmired"},
-    "Fournisseurs de LLM": {"used": "LLMHaveWorkedWith", "want": "LLMWantToWorkWith", "admired": "LLMAdmired"},
-    "Environnements de développement (IDE)": {"used": "DevIDEHaveWorkedWith", "want": "DevIDEWantToWorkWith",
+    "LLM vendors": {"used": "LLMHaveWorkedWith", "want": "LLMWantToWorkWith", "admired": "LLMAdmired"},
+    "Development environments (IDE)": {"used": "DevIDEHaveWorkedWith", "want": "DevIDEWantToWorkWith",
                                               "admired": "DevIDEAdmired"},
-    "Frameworks d'agents (petit n)": {"used": "AIOrchHaveWorkedWith", "want": "AIOrchWantToUseNext6Months",
+    "Agent frameworks (small n)": {"used": "AIOrchHaveWorkedWith", "want": "AIOrchWantToUseNext6Months",
                                       "admired": "AIOrchAdmired"},
 }
-METRICS_FR = {"used": "Utilisé", "want": "Voulu pour la suite", "admired": "Admiré"}
+METRICS_FR = {"used": "Used", "want": "Wanted next", "admired": "Admired"}
 EUROPEAN = ("Mistral AI", "Mistral Vibe")
 OTHER = ("Other, please specify",)
 SWITCH_FR: dict[str, str] = {
-    "No": "N'a pas changé d'outil",
-    "Yes — better output quality": "Oui : meilleure qualité des réponses",
-    "Yes — my organization required or recommended a different tool": "Oui : demandé par l'organisation",
-    "Yes — better integration with my workflow or development environment": "Oui : meilleure intégration",
-    "Yes — lower cost": "Oui : moins cher",
-    "Yes — better support for agents, automation, or coding workflows": "Oui : meilleur support des agents",
-    "Yes — another reason (write in)": "Oui : autre raison",
-    "Yes — the previous tool became too expensive, limited, or unavailable": "Oui : l'ancien outil est devenu trop cher ou limité",
-    "Yes — better security, privacy, or compliance": "Oui : sécurité, confidentialité, conformité",
-    "Yes — access to a preferred model or provider": "Oui : accès à un modèle préféré",
-    "Yes — for a specific feature": "Oui : une fonctionnalité précise",
-    "Not applicable — I do not use AI tools for work": "N'utilise pas l'IA au travail",
+    "No": "Has not switched tools",
+    "Yes — better output quality": "Yes: better output quality",
+    "Yes — my organization required or recommended a different tool": "Yes: required by the organization",
+    "Yes — better integration with my workflow or development environment": "Yes: better integration",
+    "Yes — lower cost": "Yes: lower cost",
+    "Yes — better support for agents, automation, or coding workflows": "Yes: better agent support",
+    "Yes — another reason (write in)": "Yes: another reason",
+    "Yes — the previous tool became too expensive, limited, or unavailable": "Yes: old tool too expensive or limited",
+    "Yes — better security, privacy, or compliance": "Yes: security, privacy, compliance",
+    "Yes — access to a preferred model or provider": "Yes: access to a preferred model",
+    "Yes — for a specific feature": "Yes: a specific feature",
+    "Not applicable — I do not use AI tools for work": "Does not use AI at work",
 }
 
 
@@ -92,7 +92,7 @@ def vendor_benchmark(raw: pd.DataFrame, countries: tuple[str, ...],
                      statuses: tuple[str, ...] = config.ACTIVE_STATUSES, metric: str = "used") -> pd.DataFrame:
     """Part de chaque fournisseur de LLM par pays (même population, 2026)."""
     pop = population.build_population(raw, 2026, tuple(countries), statuses)
-    col = CATEGORIES["Fournisseurs de LLM"][metric]
+    col = CATEGORIES["LLM vendors"][metric]
     t = metrics.share_by(pop, col, "Country", multi=True)
     t = t[~t["answer"].isin(OTHER)].copy()
     t["country"] = t["group"].map(population.COUNTRY_LABELS).fillna(t["group"])

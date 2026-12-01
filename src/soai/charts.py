@@ -31,8 +31,8 @@ plt.rcParams.update({
 
 def source_note(year, population: str, n, extra: str = "") -> str:
     """« Source : Stack Overflow Developer Survey 2026 · Population : … · n = 382 · volontaires »."""
-    n_txt = f"{n:,}".replace(",", " ") if isinstance(n, (int, np.integer)) else str(n)
-    parts = [f"Source : {config.SOURCE} {year}", f"Population : {population}", f"n = {n_txt}"]
+    n_txt = f"{n:,}" if isinstance(n, (int, np.integer)) else str(n)
+    parts = [f"Source: {config.SOURCE} {year}", f"Population: {population}", f"n = {n_txt}"]
     if extra:
         parts.append(extra)
     parts.append(config.VOLUNTEER_NOTE)

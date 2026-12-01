@@ -24,7 +24,7 @@ def test_esn_zoom(raw26):
 
 def test_label_mentions_country_and_status():
     lab = population.population_label(2026, ("France",), config.ACTIVE_STATUSES)
-    assert "France" in lab and "salariés" in lab and "indépendants" in lab
+    assert "France" in lab and "employees" in lab and "independents" in lab
 
 
 def test_useful_columns_keep_what_the_app_needs(raw26):

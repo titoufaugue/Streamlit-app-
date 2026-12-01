@@ -11,7 +11,7 @@ import streamlit as st
 from soai import data, population
 
 
-@st.cache_resource(show_spinner="Chargement des données (le premier lancement télécharge ~260 Mo)…")
+@st.cache_resource(show_spinner="Loading the data (the first run downloads ~260 MB)…")
 def get_raw(year: int) -> pd.DataFrame:
     return population.useful_columns(data.load_survey(year))
 

@@ -13,7 +13,7 @@ def _texts(fig):
 
 def test_source_note_contains_n_and_volunteers():
     note = charts.source_note(2026, "pop", 612)
-    assert "n = 612" in note and "volontaires" in note and "2026" in note
+    assert "n = 612" in note and "volunteer" in note and "2026" in note
 
 
 def test_barh_axis_starts_at_zero_and_note():
@@ -38,5 +38,5 @@ def test_all_chart_types_render():
         charts.heatmap_share(pd.DataFrame({"r": ["x", "y"], "c": ["o", "o"], "v": [0.1, 0.5]}), "r", "c", "v", "t", note),
     ]
     for f in figs:
-        assert "volontaires" in _texts(f)
+        assert "volunteer" in _texts(f)
         plt.close(f)

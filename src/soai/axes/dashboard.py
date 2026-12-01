@@ -4,26 +4,26 @@ import pandas as pd
 from soai import metrics
 
 TRUST_FR: dict[str, str] = {
-    "I trust it when I can easily verify the output": "Seulement si je peux vérifier facilement",
-    "I trust it for low-risk work tasks only": "Seulement pour les tâches à faible risque",
-    "I trust it for many tasks, but not important work decisions": "Pour beaucoup de tâches, pas les décisions importantes",
-    "I trust it for many tasks, including important work decisions": "Pour beaucoup de tâches, y compris les décisions importantes",
-    "I do not trust it for most work tasks": "Pas pour la plupart des tâches",
-    "Not sure / I do not use AI tools": "Ne sait pas / n'utilise pas l'IA",
+    "I trust it when I can easily verify the output": "Only if I can easily verify it",
+    "I trust it for low-risk work tasks only": "Only for low-risk tasks",
+    "I trust it for many tasks, but not important work decisions": "For many tasks, not important decisions",
+    "I trust it for many tasks, including important work decisions": "For many tasks, including important decisions",
+    "I do not trust it for most work tasks": "Not for most tasks",
+    "Not sure / I do not use AI tools": "Not sure / does not use AI",
 }
 VERIFY = "I trust it when I can easily verify the output"
 
 DISRUPTION_FR: dict[str, str] = {
-    "Plausible but wrong code": "Code plausible mais faux",
-    "Hard-to-review generated code": "Code généré difficile à relire",
-    "Missing context": "Contexte manquant",
-    "Hallucinated package/config": "Paquet ou configuration inventés",
-    "Incorrect or stale internal knowledge": "Connaissance interne fausse ou périmée",
-    "Outdated APIs": "API obsolètes",
-    "Security/privacy issue": "Problème de sécurité ou de confidentialité",
-    "Poor debugging path": "Mauvaise piste de débogage",
-    "Licensing/source uncertainty": "Licence ou source incertaine",
-    "Other, please specify": "Autre",
+    "Plausible but wrong code": "Plausible but wrong code",
+    "Hard-to-review generated code": "Hard-to-review generated code",
+    "Missing context": "Missing context",
+    "Hallucinated package/config": "Hallucinated package or config",
+    "Incorrect or stale internal knowledge": "Wrong or stale internal knowledge",
+    "Outdated APIs": "Outdated APIs",
+    "Security/privacy issue": "Security or privacy issue",
+    "Poor debugging path": "Poor debugging path",
+    "Licensing/source uncertainty": "Licensing or source uncertainty",
+    "Other, please specify": "Other",
 }
 
 
@@ -48,9 +48,9 @@ def kpis(pop25: pd.DataFrame | None, pop26: pd.DataFrame) -> dict:
 def capability_vs_sentiment(k: dict) -> pd.DataFrame:
     """Table du dumbbell 2025 -> 2026 : capacité perçue et avis favorable (utilisateurs)."""
     rows = []
-    for key, label in [("uses_ai", "Utilisent l'IA au travail"),
-                       ("complex", "Jugent l'IA bonne sur les tâches complexes (utilisateurs)"),
-                       ("favorable", "Ont un avis favorable sur l'IA (utilisateurs)")]:
+    for key, label in [("uses_ai", "Use AI at work"),
+                       ("complex", "Rate AI good at complex tasks (AI users)"),
+                       ("favorable", "Feel favorable toward AI (AI users)")]:
         t = k[key].set_index("year")
         if 2025 not in t.index:
             continue
