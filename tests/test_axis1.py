@@ -16,7 +16,7 @@ def test_adoption_by_tool(pop26):
     t = ax.adoption_by_tool(pop26)
     assert (t["base"] == 497).all()
     assert config.NO_AI_2026 not in set(t["answer"])
-    assert t["label"].iloc[0] == "Assistants de code" and round(t["share"].iloc[0], 3) == 0.628
+    assert t["label"].iloc[0] == "Coding assistants" and round(t["share"].iloc[0], 3) == 0.628
 
 
 def test_rate_by_masks_small_groups(pop26):

@@ -23,11 +23,11 @@ def test_sentiment_by_governance_small_spread(pop26):
 
 def test_learning_channels_peers_first(pop26):
     t = ax.learning_channels(pop26)
-    assert t["label"].iloc[0] == "Collègues ou formation sur le poste"
+    assert t["label"].iloc[0] == "Colleagues or on-the-job training"
     assert t["base"].iloc[0] == 435 and round(t["share"].iloc[0], 3) == 0.478
 
 
 def test_avoidance_skills_first_reason(pop26):
     t = ax.avoidance_reasons(pop26)
-    reasons = t[t["label"] != "N'évite pas l'IA"]
-    assert reasons["label"].iloc[0].startswith("Peur de perdre")
+    reasons = t[t["label"] != "Does not avoid AI"]
+    assert reasons["label"].iloc[0].startswith("Fear of losing")
