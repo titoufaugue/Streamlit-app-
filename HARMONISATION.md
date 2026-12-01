@@ -1,39 +1,39 @@
-# Harmonisation 2025 ↔ 2026
+# Harmonization 2025 ↔ 2026
 
-**Règle :** on ne compare deux années que sur la **même population**, le **même sous-groupe de répondants** et des
-**modalités regroupées explicitement**. Sinon, on montre 2026 seul avec la mention « non comparable à 2025 » et la raison.
-Le code de chaque règle est dans `src/soai/harmonize.py` ; les tests dans `tests/test_harmonize.py`.
+**Rule:** two years are compared only on the **same population**, the **same subgroup of respondents** and
+**answers grouped explicitly**. Otherwise, 2026 is shown alone with the note "not comparable to 2025" and the reason.
+The code for each rule is in `src/soai/harmonize.py`; the tests in `tests/test_harmonize.py`.
 
-## Variables harmonisées
+## Harmonized variables
 
-| Variable (code) | 2025 | 2026 | Comparée sur | Réserve affichée |
+| Variable (code) | 2025 | 2026 | Compared on | Caveat shown |
 |---|---|---|---|---|
-| `population` | `MainBranch` ∈ {developer by profession ; not primarily a developer, but I write code sometimes…} + `Employment` | `CodeMain` ∈ {primary part of my job ; occasionally} + `Employment` | France | « writes code » vs « creates code » |
-| `uses_ai` | `AISelect` commence par « Yes » → True ; « No, … » → False | `AISelect` contient `I don’t use AI tools` (apostrophe U+2019) → False ; sinon True | répondants à la question | 2025 : fréquence « in your development process » ; 2026 : types d'outils « in your role at work » ; non-réponse plus forte en 2026 (497/612 contre 1 087/1 127) |
-| `ai_complex_pos` | `AIComplex` ∈ {Good, but not great ; Very well} → True ; « I don't use AI tools for complex tasks / I don't know » → exclu | idem (libellés identiques) | **utilisateurs uniquement** | en 2025, 301 non-utilisateurs ont répondu (2 en 2026) |
-| `ai_sentiment_3` | `AISent` : Very favorable + Favorable → Favorable ; Indifferent → Neutre ; Unfavorable + Very unfavorable → Défavorable ; Unsure → exclu | `AISentiment` : Very favorable + Somewhat favorable → Favorable ; Neutral → Neutre ; Somewhat unfavorable + Very unfavorable → Défavorable ; Not sure → exclu | **utilisateurs uniquement** | « Favorable » (2025) ≠ « Somewhat favorable » (2026) |
-| `ai_favorable` | `ai_sentiment_3 == "Favorable"` | idem | utilisateurs uniquement | idem |
-| `job_sat` | `JobSat` 0–10 | `JobSat` 0–10 | population | « developer role » vs « professional role » |
-| `work_setting` | `RemoteWork` | `WorkSetting` | population | libellés identiques |
-| `llm_vendor` (axe 4) | `AIModelsHaveWorkedWith` (modèles) → fournisseur : openAI* → OpenAI ; Anthropic* → Anthropic ; Gemini* → Google AI ; Mistral → Mistral AI ; DeepSeek* → DeepSeek ; Meta Llama → Meta AI ; X Grok → xAI ; Qwen → Alibaba Qwen ; Phi-4 → Microsoft ; Perplexity, Cohere → exclus | `LLMHaveWorkedWith` (fournisseurs) | répondants à la question | 2025 : modèles « for development work » ; 2026 : fournisseurs « for AI tools used for work » |
+| `population` | `MainBranch` ∈ {developer by profession; not primarily a developer, but I write code sometimes…} + `Employment` | `CodeMain` ∈ {primary part of my job; occasionally} + `Employment` | France | "writes code" vs "creates code" |
+| `uses_ai` | `AISelect` starts with "Yes" → True; "No, …" → False | `AISelect` contains `I don’t use AI tools` (apostrophe U+2019) → False; otherwise True | respondents to the question | 2025: frequency "in your development process"; 2026: types of tools "in your role at work"; higher non-response in 2026 (497/612 vs 1,087/1,127) |
+| `ai_complex_pos` | `AIComplex` ∈ {Good, but not great; Very well} → True; "I don't use AI tools for complex tasks / I don't know" → excluded | same (identical wording) | **AI users only** | in 2025, 301 non-users answered (2 in 2026) |
+| `ai_sentiment_3` | `AISent`: Very favorable + Favorable → Favorable; Indifferent → Neutral; Unfavorable + Very unfavorable → Unfavorable; Unsure → excluded | `AISentiment`: Very favorable + Somewhat favorable → Favorable; Neutral → Neutral; Somewhat unfavorable + Very unfavorable → Unfavorable; Not sure → excluded | **AI users only** | "Favorable" (2025) ≠ "Somewhat favorable" (2026) |
+| `ai_favorable` | `ai_sentiment_3 == "Favorable"` | same | AI users only | same |
+| `job_sat` | `JobSat` 0–10 | `JobSat` 0–10 | population | "developer role" vs "professional role" |
+| `work_setting` | `RemoteWork` | `WorkSetting` | population | identical answers |
+| `llm_vendor` (axis 4) | `AIModelsHaveWorkedWith` (models) → vendor: openAI* → OpenAI; Anthropic* → Anthropic; Gemini* → Google AI; Mistral → Mistral AI; DeepSeek* → DeepSeek; Meta Llama → Meta AI; X Grok → xAI; Qwen → Alibaba Qwen; Phi-4 → Microsoft; Perplexity, Cohere → excluded | `LLMHaveWorkedWith` (vendors) | respondents to the question | 2025: models "for development work"; 2026: vendors "for AI tools used for work" |
 
-## Les deux pièges (à montrer à l'oral)
+## The two traps (to show in the oral defense)
 
-| Indicateur | Sans harmonisation | Harmonisé (utilisateurs) | Ce qui change |
+| Indicator | Without harmonization | Harmonized (AI users) | What changes |
 |---|---|---|---|
-| Capacité perçue (`AIComplex`) | 22,4 % → 54,5 % (n = 1 080 → 382) | **32,5 % → 60,8 %** (n = 716 → 342) | La hausse reste nette, mais les chiffres sont justes |
-| Avis favorable | 55 % → 57 % (stable) | **72,1 % → 57,4 %** (n = 761 → 378) | La stabilité apparente masque une **baisse** |
+| Perceived capability (`AIComplex`) | 22.4% → 54.5% (n = 1,080 → 382) | **32.5% → 60.8%** (n = 716 → 342) | The rise remains clear, but the figures are right |
+| Favorable sentiment | 55% → 57% (stable) | **72.1% → 57.4%** (n = 761 → 378) | The apparent stability hides a **decline** |
 
-Les deux pièges ont la même cause : en 2025, des non-utilisateurs répondaient à ces questions ; en 2026, presque
-uniquement des utilisateurs. L'app montre les deux versions (bascule dans les axes 2 et 5).
+Both traps have the same cause: in 2025, non-users answered these questions; in 2026, almost only AI users did.
+The app shows both versions (toggle in axes 2 and 5).
 
-## Non harmonisable (2026 seul)
+## Not harmonizable (2026 only)
 
-| Thème | 2025 | 2026 | Raison |
+| Theme | 2025 | 2026 | Reason |
 |---|---|---|---|
-| Confiance | `AIAcc` (échelle de confiance en 5 points) | `AITrust` (conditions de confiance) | Échelles incompatibles ; `AIAcc` montré à part dans l'axe 2 |
-| Agents | `AIAgents` | `AIFreq_3` | Filtres de question différents |
-| Assistants de code | `DevEnvsHaveWorkedWith` (mêlés aux IDE) | `AICodeAgentHaveWorkedWith` | Listes et questions différentes |
-| Tâches (axe 3) | `AITool…` | `AIWork…` | Modalités différentes |
-| Secteur (zoom ESN) | `Industry` (15 catégories) | `Industry` (dont ESN) | Pas de catégorie ESN en 2025 |
-| Encadrement, freins, apprentissage (axe 5) | non posées | `AIUse`, `AIAvoid`, `LearnAIHow`… | Questions nouvelles en 2026 |
+| Trust | `AIAcc` (5-point trust scale) | `AITrust` (conditions of trust) | Incompatible scales; `AIAcc` shown separately in axis 2 |
+| Agents | `AIAgents` | `AIFreq_3` | Different question filters |
+| Coding assistants | `DevEnvsHaveWorkedWith` (mixed with IDEs) | `AICodeAgentHaveWorkedWith` | Different lists and questions |
+| Tasks (axis 3) | `AITool…` | `AIWork…` | Different answers |
+| Industry (IT services zoom) | `Industry` (15 categories) | `Industry` (including IT services) | No IT services category in 2025 |
+| Governance, barriers, learning (axis 5) | not asked | `AIUse`, `AIAvoid`, `LearnAIHow`… | New questions in 2026 |

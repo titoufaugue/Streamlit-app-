@@ -1,81 +1,81 @@
-# Cadrage : pour qui, quelle décision, quel message
+# Framing: for whom, which decision, which message
 
-## Le sponsor : Claire Lefèvre (personnage fictif)
+## The sponsor: Claire Lefèvre (fictional character)
 
-**Claire Lefèvre**, directrice technique et innovation (CTO) d'**Altaïs Conseil**, ESN française fictive :
-3 000 consultants dont environ 2 000 développeurs, 7 agences. Clients : banque et assurance, secteur public, industrie.
+**Claire Lefèvre**, Chief Technology and Innovation Officer (CTO) of **Altaïs Conseil**, a fictional French IT services
+firm: 3,000 consultants, about 2,000 of them developers, 7 offices. Clients: banking and insurance, public sector,
+industry.
 
-- **Situation.** En 2026, un pilote a équipé 300 développeurs d'un assistant de code ; les autres utilisent des outils
-  personnels sans cadre. Les clients demandent des gains de productivité, mais aussi des garanties de qualité et de
-  confidentialité.
-- **Décision.** Le **14 janvier 2027**, elle présente au comité de direction le **« Plan IA Delivery 2027 »** et doit
-  faire voter un budget.
-- **Pression.** Le directeur commercial et le directeur financier poussent « **licences pour tous** » (2 000 licences).
-- **Soupçon.** Des licences sans garde-fous produiront du code fragile ; la valeur viendra de l'accompagnement.
-- **Ce qui lui manque.** Une donnée externe sur ce que les développeurs français font de l'IA et en pensent.
-  Notre application est son **benchmark externe**.
-- **Usage de l'app.** Le **tableau de bord** devient sa slide au comité (un message, quatre chiffres, une recommandation) ;
-  ses 5 responsables de practice utilisent les **axes** pour préparer chaque arbitrage.
+- **Situation.** In 2026, a pilot equipped 300 developers with a coding assistant; the others use personal tools
+  with no framework. Clients ask for productivity gains, but also for quality and confidentiality guarantees.
+- **Decision.** On **14 January 2027**, she presents the **"AI Delivery Plan 2027"** to the executive committee and
+  must get a budget voted.
+- **Pressure.** The sales director and the CFO push for "**licenses for everyone**" (2,000 licenses).
+- **Suspicion.** Licenses without guardrails will produce fragile code; the value will come from support.
+- **What she lacks.** External data on what French developers do with AI and what they think of it.
+  Our app is her **external benchmark**.
+- **How she uses the app.** The **dashboard** becomes her slide for the committee (one message, four figures, one
+  recommendation); her 5 practice leads use the **axes** to prepare each decision.
 
-## Les 5 arbitrages (un par axe)
+## The 5 decisions (one per axis)
 
-| # | Arbitrage | Options | Axe | Membre |
+| # | Decision | Options | Axis | Member |
 |---|---|---|---|---|
-| 1 | Périmètre : à qui donner une licence ? | A. 2 000 développeurs · B. ciblage par profil, montée en charge | Adoption et intensité | M1 |
-| 2 | Garde-fous qualité | A. revue actuelle · B. revue renforcée du code généré + tests obligatoires | Capacité, confiance, qualité | M2 |
-| 3 | Cas d'usage prioritaires | A. génération de code partout · B. 3 à 5 tâches ciblées | Usages et tâches | M3 |
-| 4 | Outils | A. un outil pour tous · B. un principal + option européenne (Mistral AI) | Outils et modèles | M4 |
-| 5 | Accompagnement | A. charte seule · B. charte + formation par les pairs + référents | Organisation et adhésion | M5 |
+| 1 | Scope: who gets a license? | A. 2,000 developers · B. targeting by profile, gradual ramp-up | Adoption and intensity | M1 |
+| 2 | Quality guardrails | A. current review · B. stronger review of generated code + mandatory tests | Capability, trust, quality | M2 |
+| 3 | Priority use cases | A. code generation everywhere · B. 3 to 5 targeted tasks | Uses and tasks | M3 |
+| 4 | Tools | A. one tool for everyone · B. a main tool + a European option (Mistral AI) | Tools and models | M4 |
+| 5 | Support | A. charter alone · B. charter + peer training + AI champions | Organization and buy-in | M5 |
 
-**Ce que l'app ne fait pas :** elle ne mesure ni la productivité, ni la qualité réelle du code, ni le ROI. Elle mesure
-ce que **déclarent** des développeurs **volontaires**. Elle éclaire la décision, elle ne la prend pas.
+**What the app does not do:** it measures neither productivity, nor actual code quality, nor ROI. It measures what
+**volunteer** developers **say**. It informs the decision; it does not make it.
 
-## Le message (Big Idea)
+## The message (Big Idea)
 
-> « Claire, les développeurs français jugent l'IA presque deux fois plus capable qu'en 2025, mais ils en sont moins
-> enthousiastes et ne s'y fient que s'ils peuvent vérifier : pour 2027, financez d'abord le dispositif de vérification
-> et de formation, puis étendez les licences par profil. »
+> "Claire, French developers rate AI almost twice as capable as in 2025, but they are less enthusiastic about it and
+> only trust it if they can verify: for 2027, fund the verification and training setup first, then extend licenses by
+> profile."
 
-Titre du tableau de bord : **« L'IA paraît deux fois plus capable, mais séduit moins : financer la vérification avant les licences »**.
+Dashboard title: **"AI looks twice as capable but wins fewer fans: fund verification before licenses"**.
 
-## Les 4 chiffres clés (recalculés par `notebooks/01_cadrage.ipynb` et `tests/test_metrics.py`)
+## The 4 key figures (recomputed by `notebooks/01_cadrage.ipynb` and `tests/test_metrics.py`)
 
-Population : développeurs en activité (salariés et indépendants) résidant en France. 2026 : n = 612 ; 2025 : n = 1 127.
+Population: working developers (employees and independents) living in France. 2026: n = 612; 2025: n = 1,127.
 
 | KPI | 2026 | 2025 | Base |
 |---|---|---|---|
-| Utilisent au moins un outil d'IA au travail | 77,5 % [73,6–80,9] | 72,1 % | 497 / 1 087 répondants à `AISelect` |
-| Jugent l'IA bonne sur les tâches complexes (utilisateurs) | 60,8 % | 32,5 % | 342 / 716 |
-| Avis favorable sur l'IA (utilisateurs) | 57,4 % | 72,1 % | 378 / 761 |
-| Ne s'y fient que s'ils peuvent vérifier | 49,2 % | non comparable | 382 |
+| Use at least one AI tool at work | 77.5% [73.6–80.9] | 72.1% | 497 / 1,087 respondents to `AISelect` |
+| Rate AI good at complex tasks (AI users) | 60.8% | 32.5% | 342 / 716 |
+| Feel favorable toward AI (AI users) | 57.4% | 72.1% | 378 / 761 |
+| Only trust it if they can verify | 49.2% | not comparable | 382 |
 
-## Arc narratif du tableau de bord
+## Narrative arc of the dashboard
 
-1. **Hook** : plus de 3 répondants sur 4 utilisent déjà l'IA. La question n'est plus « faut-il y aller ».
-2. **Insight** : chez les utilisateurs, la capacité perçue sur les tâches complexes a presque doublé en un an.
-3. **Aha!** : pourtant l'avis favorable recule (72 % → 57 %), la moitié ne s'y fie que si elle peut vérifier, et le
-   « code plausible mais faux » est l'erreur la plus coûteuse (69 %).
-4. **Action** : voter l'option B (vérification, formation par les pairs, licences par profil).
+1. **Hook**: more than 3 respondents in 4 already use AI. The question is no longer "should we go for it".
+2. **Insight**: among AI users, perceived capability on complex tasks nearly doubled in one year.
+3. **Aha!**: yet favorable sentiment is falling (72% → 57%), half only trust AI if they can verify, and "plausible but
+   wrong code" is the most costly error (69%).
+4. **Action**: vote for option B (verification, peer training, licenses by profile).
 
-## Maquette du tableau de bord
+## Dashboard mock-up
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│ TITRE = message                                                       │
-│ Bandeau population (qui, 2026, n, volontaires)                        │
+│ TITLE = message                                                       │
+│ Population banner (who, 2026, n, volunteers)                          │
 ├───────────────┬───────────────┬───────────────┬──────────────────────┤
-│ KPI adoption  │ KPI capacité  │ KPI avis      │ KPI vérification     │
+│ KPI adoption  │ KPI capability│ KPI sentiment │ KPI verification     │
 ├───────────────┴───────┬───────┴───────────────┴──────────────────────┤
-│ F1 haltères 2025→2026 │ F2 confiance (AITrust), accent « vérifier »  │
+│ F1 dumbbell 2025→2026 │ F2 trust (AITrust), "verify" highlighted     │
 ├───────────────────────┴──────────────────────────────────────────────┤
-│ F3 erreurs coûteuses, accent « code plausible mais faux »            │
+│ F3 costly errors, "plausible but wrong code" highlighted             │
 ├──────────────────────────────────────────────────────────────────────┤
-│ Recommandation (option B) · Brief 1 page · liens vers les 5 axes      │
-│ Questions exactes · Ce qu'on ne sait pas                              │
+│ Recommendation (option B) · 1-page brief · links to the 5 axes        │
+│ Exact questions · What we don't know                                  │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-## Ce qu'on ne sait pas
+## What we don't know
 
-Échantillon auto-sélectionné ; n France en baisse (1 409 → 794) ; questions IA 2026 posées surtout aux utilisateurs ;
-déclarations et non mesures ; non-réponse en hausse ; formulation de l'avis différente entre les années.
+Self-selected sample; falling n in France (1,409 → 794); 2026 AI questions mostly asked to AI users;
+statements, not measurements; rising non-response; different sentiment wording between years.

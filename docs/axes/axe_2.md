@@ -1,51 +1,51 @@
-# Axe 2 · Capacité, confiance et qualité (M2)
+# Axis 2 · Capability, trust and quality (M2)
 
-**Arbitrage 2 de Claire :** revue actuelle (A) ou revue renforcée du code généré + tests obligatoires (B) ?
-**Question :** mes développeurs font-ils assez confiance à l'IA pour livrer son code ? Quelles erreurs craindre, que vérifient-ils ?
+**Claire's decision 2:** the current review (A) or stronger review of generated code + mandatory tests (B)?
+**Question:** do my developers trust AI enough to ship its code to a client? Which errors should I fear, what do they check?
 
-## Ce que dit l'axe
+## What the axis says
 
-| Constat | Chiffre | Base |
+| Finding | Figure | Base |
 |---|---|---|
-| Jugent l'IA bonne sur les tâches complexes (utilisateurs, harmonisé) | 32,5 % → 60,8 % | 716 → 342 |
-| Même chiffre sans harmonisation (le piège) | 22,4 % → 54,5 % | 1 080 → 382 |
-| Ne font confiance que s'ils peuvent vérifier | 49,5 % (hors « ne sait pas ») | 380 |
-| Font confiance pour des décisions importantes | 5,0 % | 380 |
-| Erreur la plus coûteuse : code plausible mais faux / difficile à relire | 69,4 % / 60,3 % | 385 |
-| Exécutent le code / le comparent au code existant / inspectent tests et sécurité / l'utilisent tel quel | 74,6 % / 63,3 % / 54,2 % / 9,3 % | 354 |
-| **Paradoxe :** utilisent tel quel, selon la confiance | 0 % (méfiants, n = 61) → 15 % (« beaucoup de tâches », n = 52) | 335 |
-| … inspectent tests et sécurité | 67 % (méfiants) → 40 % (« beaucoup de tâches ») | 335 |
-| Zoom ESN (exploratoire) : utilisent tel quel | 17 % (n = 69) vs 3 % éditeurs (n = 67) | 166 |
+| Rate AI good at complex tasks (AI users, harmonized) | 32.5% → 60.8% | 716 → 342 |
+| Same figure without harmonization (the trap) | 22.4% → 54.5% | 1,080 → 382 |
+| Only trust AI if they can verify | 49.5% (excluding "not sure") | 380 |
+| Trust AI for important decisions | 5.0% | 380 |
+| Most costly error: plausible but wrong code / hard to review | 69.4% / 60.3% | 385 |
+| Run the code / compare it with the existing code / inspect tests and security / use it as-is | 74.6% / 63.3% / 54.2% / 9.3% | 354 |
+| **Paradox:** use the code as-is, by trust level | 0% (skeptics, n = 61) → 15% ("many tasks", n = 52) | 335 |
+| … inspect tests and security | 67% (skeptics) → 40% ("many tasks") | 335 |
+| IT services zoom (exploratory): use the code as-is | 17% (n = 69) vs 3% software publishers (n = 67) | 166 |
 
-**Recommandation (option B) :** la confiance est conditionnelle et, surtout, ceux qui font le plus confiance vérifient
-le moins. La vérification ne peut pas reposer sur la méfiance individuelle : il faut l'inscrire dans le processus
-(revue du code généré, tests obligatoires sur les projets clients).
+**Recommendation (option B):** trust is conditional and, above all, those who trust AI the most check the least.
+Verification cannot rely on individual caution: it has to be built into the process (review of generated code,
+mandatory tests on client projects).
 
 ## Code
 
-| Fonction (`src/soai/axes/confidence.py`) | Rôle |
+| Function (`src/soai/axes/confidence.py`) | Role |
 |---|---|
-| `complex_compare(pop25, pop26, harmonised=True)` | Capacité perçue, harmonisée ou brute |
-| `non_users_answering_complex(pop25, pop26)` | 301 non-utilisateurs en 2025, 2 en 2026 : la cause du piège |
-| `trust_distribution(pop, by=None)` | `AITrust` hors « ne sait pas », éventuellement par groupe |
-| `costly_errors(pop)`, `verification_practices(pop)` | `Disruption`, `AIWorkNext` (choix multiples) |
-| `use_as_is_rate(pop, by=None)`, `verification_by(pop, by, practice)` | Taux d'une pratique, par groupe |
-| `trust_vs_verification(pop)` | Niveau de confiance × pratiques (le paradoxe) |
-| `accuracy_trust_2025(pop25)` | `AIAcc` 2025, montré à part (non comparable) |
+| `complex_compare(pop25, pop26, harmonised=True)` | Perceived capability, harmonized or raw |
+| `non_users_answering_complex(pop25, pop26)` | 301 non-users in 2025, 2 in 2026: the cause of the trap |
+| `trust_distribution(pop, by=None)` | `AITrust` excluding "not sure", optionally by group |
+| `costly_errors(pop)`, `verification_practices(pop)` | `Disruption`, `AIWorkNext` (multi-select) |
+| `use_as_is_rate(pop, by=None)`, `verification_by(pop, by, practice)` | Rate of a practice, by group |
+| `trust_vs_verification(pop)` | Trust level × practices (the paradox) |
+| `accuracy_trust_2025(pop25)` | `AIAcc` 2025, shown separately (not comparable) |
 
-**Page `pages/2_Capacite_et_confiance.py`** — filtres propres : bascule brute/harmonisée (`ax2_mode`), ventilation
-(`ax2_dim`), erreur mise en avant (`ax2_err`). Figures : F1 capacité 2025 → 2026 ; F2 confiance par profil (empilé 100 %) ;
-F3 erreurs et vérifications ; F4 paradoxe (haltères) ; zoom ESN ; `AIAcc` 2025 ; explorer librement.
+**Page `pages/2_Capability_and_trust.py`**: axis filters: raw/harmonized toggle (`ax2_mode`), breakdown
+(`ax2_dim`), highlighted error (`ax2_err`). Charts: F1 capability 2025 → 2026; F2 trust by profile (100% stacked);
+F3 errors and checks; F4 paradox (dumbbell); IT services zoom; `AIAcc` 2025; explore freely.
 
-**Tests `tests/test_axis2.py`** : les deux versions du piège, base 354 incluant « I do not use AI tools. », paradoxe.
+**Tests `tests/test_axis2.py`**: both versions of the trap, base 354 including "I do not use AI tools.", paradox.
 
-## Décisions propres à l'axe
+## Axis-specific decisions
 
-- `AITrust` : « Not sure / I do not use AI tools » exclu du dénominateur (380 au lieu de 382).
-- `AIWorkNext` : la base garde les 7 personnes « I do not use AI tools. », qui n'apparaissent pas comme modalité.
-- Le zoom ESN est présenté comme une **piste** (petits effectifs, intervalles larges), jamais comme un résultat.
+- `AITrust`: "Not sure / I do not use AI tools" excluded from the denominator (380 instead of 382).
+- `AIWorkNext`: the base keeps the 7 people who answered "I do not use AI tools.", who do not appear as an answer.
+- The IT services zoom is presented as a **lead** (small numbers, wide intervals), never as a finding.
 
-## À savoir expliquer à l'oral
+## To be able to explain in the oral defense
 
-Le piège `AIComplex` (qui répond à la question chaque année) ; pourquoi `AITrust` ≠ `AIAcc` ; le paradoxe
-confiance/vérification et pourquoi il plaide pour un processus imposé ; pourquoi le zoom ESN reste exploratoire.
+The `AIComplex` trap (who answers the question each year); why `AITrust` ≠ `AIAcc`; the trust/verification paradox
+and why it argues for a required process; why the IT services zoom stays exploratory.

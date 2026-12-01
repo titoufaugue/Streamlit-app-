@@ -1,52 +1,51 @@
-# Axe 4 · Outils, modèles et souveraineté (M4)
+# Axis 4 · Tools, models and sovereignty (M4)
 
-**Arbitrage 4 de Claire :** un seul outil pour tous (A) ou un outil principal + une option européenne (B) ?
-**Question :** quels outils sont à la fois utilisés et appréciés ? Mistral AI est-il crédible pour les clients sensibles ?
+**Claire's decision 4:** a single tool for everyone (A) or a main tool + a European option (B)?
+**Question:** which tools are both used and liked? Is Mistral AI credible for sensitive clients?
 
-## Ce que dit l'axe
+## What the axis says
 
-| Constat | Chiffre | Base |
+| Finding | Figure | Base |
 |---|---|---|
-| Assistants : Claude Code / GitHub Copilot / Cursor / Mistral Vibe (utilisés) | 69 % / 56 % / 22 % / 11 % | 331 |
-| Taux d'admiration : Claude Code / Mistral Vibe / GitHub Copilot / Cursor | 47 % / 42 % / 28 % / 16 % | 228 / 38 / 184 / 73 utilisateurs |
-| Fournisseurs : Anthropic / OpenAI / Google / **Mistral AI** (utilisés) | 77 % / 70 % / 39 % / **31 %** | 326 |
-| Taux d'admiration : Anthropic / **Mistral AI** / Google / OpenAI | 64 % / **56 %** / 52 % / 37 % | 252 / 100 / 126 / 228 |
-| Fournisseurs voulus pour la suite : Anthropic / **Mistral AI** / OpenAI | 76 % / **41 %** / 37 % | 230 |
-| Mistral AI utilisé : France / Allemagne / Royaume-Uni / États-Unis | **31 %** / 15 % / 8 % / 6 % | 326 / 953 / 589 / 2 182 |
-| Ont changé d'outil : pour la qualité / sur demande de l'organisation | 21 % / 13 % (61 % ont changé) | 355 |
-| 2025 → 2026 : Anthropic / OpenAI / Mistral AI | 43 → 77 % / 82 → 70 % / 32 → 31 % | 480 → 326 |
+| Assistants: Claude Code / GitHub Copilot / Cursor / Mistral Vibe (used) | 69% / 56% / 22% / 11% | 331 |
+| Admiration rate: Claude Code / Mistral Vibe / GitHub Copilot / Cursor | 47% / 42% / 28% / 16% | 228 / 38 / 184 / 73 users |
+| Vendors: Anthropic / OpenAI / Google / **Mistral AI** (used) | 77% / 70% / 39% / **31%** | 326 |
+| Admiration rate: Anthropic / **Mistral AI** / Google / OpenAI | 64% / **56%** / 52% / 37% | 252 / 100 / 126 / 228 |
+| Vendors wanted next: Anthropic / **Mistral AI** / OpenAI | 76% / **41%** / 37% | 230 |
+| Mistral AI used: France / Germany / United Kingdom / United States | **31%** / 15% / 8% / 6% | 326 / 953 / 589 / 2,182 |
+| Switched tools: for quality / at the organization's request | 21% / 13% (61% have switched) | 355 |
+| 2025 → 2026: Anthropic / OpenAI / Mistral AI | 43 → 77% / 82 → 70% / 32 → 31% | 480 → 326 |
 
-**Recommandation (option B) :** un assistant principal (le plus utilisé et le plus admiré) et Mistral AI comme option
-européenne pour les clients publics et bancaires : en France, sa base d'utilisateurs dépasse largement le seuil
-(100 utilisateurs), elle est deux fois plus forte qu'en Allemagne et ses utilisateurs l'apprécient. 61 % ont déjà changé
-d'outil : prévoir une clause de révision.
+**Recommendation (option B):** one main assistant (the most used and most admired) and Mistral AI as a European
+option for public-sector and banking clients: in France its user base is well above the threshold (100 users), it is
+twice as strong as in Germany and its users like it. 61% have already switched tools: plan a review clause.
 
 ## Code
 
-| Fonction (`src/soai/axes/tools.py`) | Rôle |
+| Function (`src/soai/axes/tools.py`) | Role |
 |---|---|
-| `tool_usage(pop, category, metric)` | Part qui citent chaque outil (utilisé / voulu / admiré) |
-| `admiration_rate(pop, category, min_n)` | Admiré ∩ utilisé / utilisé, outils < 30 utilisateurs masqués |
-| `usage_vs_admiration(pop, category)` | Table appariée pour le nuage |
-| `intention_table(pop, category)` | Utilisé vs voulu (haltères) |
+| `tool_usage(pop, category, metric)` | Share naming each tool (used / wanted / admired) |
+| `admiration_rate(pop, category, min_n)` | Admired ∩ used / used, tools < 30 users hidden |
+| `usage_vs_admiration(pop, category)` | Paired table for the scatter chart |
+| `intention_table(pop, category)` | Used vs wanted (dumbbell) |
 | `switch_reasons(pop)` | `AIToolSwitch` |
-| `vendor_benchmark(raw, countries)` | Fournisseurs par pays, même population |
-| `vendor_compare(pop25, pop26)` | Fournisseurs 2025 (modèles regroupés) → 2026 |
+| `vendor_benchmark(raw, countries)` | Vendors per country, same population |
+| `vendor_compare(pop25, pop26)` | 2025 vendors (models grouped) → 2026 |
 
-**Page `pages/4_Outils_et_modeles.py`** — filtres propres : catégorie (`ax4_cat`), métrique (`ax4_metric`), pays
-(`ax4_bench`), fournisseur mis en avant (`ax4_vendor`). Figures : F1 usage × admiration ; F2 classement + utilisé/voulu ;
-F3 benchmark pays ; F4 raisons de changement ; F5 2025 → 2026 ; explorer librement.
+**Page `pages/4_Tools_and_models.py`**: axis filters: category (`ax4_cat`), metric (`ax4_metric`), countries
+(`ax4_bench`), highlighted vendor (`ax4_vendor`). Charts: F1 use × admiration; F2 ranking + used/wanted;
+F3 country benchmark; F4 reasons for switching; F5 2025 → 2026; explore freely.
 
-**Tests `tests/test_axis4.py`** : dénominateur de l'admiration sur un cas fabriqué, masquage, Mistral France vs États-Unis,
-harmonisation des fournisseurs 2025.
+**Tests `tests/test_axis4.py`**: admiration denominator on a hand-made case, hidden tools, Mistral France vs United
+States, harmonization of 2025 vendors.
 
-## Décisions propres à l'axe
+## Axis-specific decisions
 
-- Taux d'admiration à la manière de Stack Overflow, mais **parmi les utilisateurs** de l'outil (une admiration sans usage est ignorée).
-- La catégorie « Frameworks d'agents » est gardée pour montrer qu'aucun outil n'atteint 30 utilisateurs.
-- « Other, please specify » exclu des classements.
+- Admiration rate in the Stack Overflow style, but **among the users** of the tool (admiration without use is ignored).
+- The "Agent frameworks" category is kept to show that no tool reaches 30 users.
+- "Other, please specify" excluded from the rankings.
 
-## À savoir expliquer à l'oral
+## To be able to explain in the oral defense
 
-Le dénominateur de l'admiration ; pourquoi Mistral Vibe (38 utilisateurs) passe le seuil et Gemini Code Assist (26) non ;
-la réserve modèles (2025) vs fournisseurs (2026) ; pourquoi Perplexity et Cohere sont exclus.
+The admiration denominator; why Mistral Vibe (38 users) passes the threshold and Gemini Code Assist (26) does not;
+the caveat models (2025) vs vendors (2026); why Perplexity and Cohere are excluded.
