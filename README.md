@@ -53,6 +53,12 @@ uv run jupyter lab notebooks/
 - `ARCHITECTURE.md` : fonctionnalités → fichiers et fonctions, flux de données, cache, session.
 - `DECISIONS.md` et `docs/axes/axe_N.md` : population, seuils, choix d'analyse et de visuels.
 - `HARMONISATION.md` : correspondances 2025 ↔ 2026 et ce qui n'est pas comparable.
+- `docs/SOUTENANCE.md` : démo, questions probables, modifications en direct.
+
+## Déploiement (Streamlit Community Cloud)
+
+Fichier principal : `app.py`. Les dépendances sont lues dans `requirements.txt` ; les données sont téléchargées au
+premier lancement.
 
 ## Sources
 
