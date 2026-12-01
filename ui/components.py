@@ -6,25 +6,25 @@ import streamlit as st
 from soai import config, schema
 
 ARBITRAGES = {
-    1: ("Périmètre", "À qui donner une licence en 2027 ?",
-        "A. les 2 000 développeurs · B. ciblage par profil avec montée en charge"),
-    2: ("Garde-fous qualité", "Que faut-il imposer sur les projets clients ?",
-        "A. rien de plus que la revue actuelle · B. revue renforcée du code généré + tests obligatoires"),
-    3: ("Cas d'usage prioritaires", "Sur quelles tâches pousser l'IA dans les offres ?",
-        "A. génération de code partout · B. 3 à 5 tâches ciblées où l'usage et l'envie sont forts"),
-    4: ("Outils", "Lesquels référencer, et faut-il une option souveraine ?",
-        "A. un seul outil pour tous · B. un outil principal + une option européenne (Mistral AI)"),
-    5: ("Accompagnement", "Quelle charte et quelle formation ?",
-        "A. charte d'usage seule · B. charte + formation par les pairs + référents IA par agence"),
+    1: ("Scope", "Who should get a license in 2027?",
+        "A. all 2,000 developers · B. targeting by profile with a gradual ramp-up"),
+    2: ("Quality guardrails", "What should be required on client projects?",
+        "A. nothing beyond the current review · B. stronger review of generated code + mandatory tests"),
+    3: ("Priority use cases", "Which tasks should AI be pushed on in the offers?",
+        "A. code generation everywhere · B. 3 to 5 targeted tasks where use and appetite are strong"),
+    4: ("Tools", "Which tools to approve, and is a sovereign option needed?",
+        "A. a single tool for everyone · B. a main tool + a European option (Mistral AI)"),
+    5: ("Support", "Which charter and which training?",
+        "A. a usage charter alone · B. charter + peer training + AI champions in each office"),
 }
 
 
 def _fmt_n(n) -> str:
-    return f"{int(n):,}".replace(",", " ")
+    return f"{int(n):,}"
 
 
 def population_banner(pop: pd.DataFrame, year: int, label: str) -> None:
-    st.info(f"**Population** : {label} · **{year}** · **n = {_fmt_n(len(pop))}** · {config.VOLUNTEER_NOTE}.")
+    st.info(f"**Population**: {label} · **{year}** · **n = {_fmt_n(len(pop))}** · {config.VOLUNTEER_NOTE}.")
 
 
 def show_figure(fig, caption: str | None = None) -> None:
@@ -36,41 +36,42 @@ def show_figure(fig, caption: str | None = None) -> None:
 
 def kpi(label: str, value: str, n: int, help_text: str | None = None, delta: str | None = None) -> None:
     st.metric(label, value, delta=delta, help=help_text, delta_color="off")
-    st.caption(f"n = {_fmt_n(n)} répondants")
+    st.caption(f"n = {_fmt_n(n)} respondents")
 
 
 def masked_groups_notice(masked: list[str], min_n: int) -> None:
     if masked:
-        st.caption(f"Groupes masqués (moins de {min_n} répondants) : " + ", ".join(map(str, masked)) + ".")
+        st.caption(f"Hidden groups (fewer than {min_n} respondents): " + ", ".join(map(str, masked)) + ".")
 
 
 def arbitrage_box(numero: int, recommandation: str) -> None:
     nom, question, options = ARBITRAGES[numero]
     st.markdown(
-        f"> **Arbitrage {numero} de Claire · {nom}** (comité de direction du 14/01/2027)  \n"
-        f"> {question}  \n> *Options : {options}*  \n> **Ce que dit cet axe :** {recommandation}")
+        f"> **Claire's decision {numero} · {nom}** (executive committee, 14 January 2027)  \n"
+        f"> {question}  \n> *Options: {options}*  \n> **What this axis says:** {recommandation}")
 
 
 def question_expander(columns: list[str], year: int = 2026) -> None:
-    with st.expander("Questions exactes du sondage"):
+    with st.expander("Exact survey questions"):
         for c in columns:
             try:
                 txt = schema.question_text(c, year)
             except Exception:  # schéma indisponible : on affiche le nom de colonne
                 txt = c
-            st.markdown(f"- `{c}` ({year}) : {txt}")
+            st.markdown(f"- `{c}` ({year}): {txt}")
 
 
 def limits_box() -> None:
-    with st.expander("Ce qu'on ne sait pas", expanded=False):
+    with st.expander("What we don't know", expanded=False):
         st.markdown(
-            "- Échantillon **auto-sélectionné** (lecteurs de Stack Overflow, plutôt engagés) : ni représentatif "
-            "des développeurs français, ni des consultants d'Altaïs.\n"
-            "- Le nombre de répondants en France chute entre 2025 (1 409) et 2026 (794) ; sur les questions IA, ~380 personnes.\n"
-            "- Beaucoup de questions IA 2026 ne sont posées **qu'aux utilisateurs** : leurs parts ne valent que pour eux.\n"
-            "- On mesure des **déclarations**, pas la productivité ni la qualité réelles du code, ni un ROI.\n"
-            "- La **non-réponse** progresse en 2026 (497 réponses à `AISelect` sur 612, contre 1 087 sur 1 127 en 2025).\n"
-            "- La formulation de l'avis change entre les années (« Favorable » en 2025, « Somewhat favorable » en 2026).")
+            "- **Self-selected** sample (Stack Overflow readers, rather engaged): representative neither "
+            "of French developers nor of Altaïs consultants.\n"
+            "- The number of respondents in France drops between 2025 (1,409) and 2026 (794); about 380 people "
+            "answered the AI questions.\n"
+            "- Many 2026 AI questions are asked **to AI users only**: their shares only hold for them.\n"
+            "- We measure **statements**, not actual productivity or code quality, nor any ROI.\n"
+            "- **Non-response** rises in 2026 (497 answers to `AISelect` out of 612, vs 1,087 out of 1,127 in 2025).\n"
+            "- The sentiment wording changes between years (\"Favorable\" in 2025, \"Somewhat favorable\" in 2026).")
 
 
 def explore_block(pop: pd.DataFrame, questions: dict[str, tuple[str, bool]], label: str,
@@ -84,17 +85,17 @@ def explore_block(pop: pd.DataFrame, questions: dict[str, tuple[str, bool]], lab
 
     breakdowns = breakdowns or population.BREAKDOWNS
     v = st.session_state.get("filters_version", 0)
-    st.subheader("Explorer librement")
+    st.subheader("Explore freely")
     c1, c2, c3 = st.columns([2, 2, 1])
     q = c1.selectbox("Question", list(questions), key=f"{key_prefix}_q_{v}")
-    b = c2.selectbox("Ventilation", list(breakdowns), key=f"{key_prefix}_b_{v}")
-    top = c3.number_input("Modalités max.", 3, 15, 6, key=f"{key_prefix}_top_{v}")
+    b = c2.selectbox("Breakdown", list(breakdowns), key=f"{key_prefix}_b_{v}")
+    top = c3.number_input("Max. answers", 3, 15, 6, key=f"{key_prefix}_top_{v}")
     col, multi = questions[q]
     by = breakdowns[b]
     t = metrics.share_by(pop, col, by, multi=multi)
     masked = t.attrs.get("masked_groups", [])
     if t.empty:
-        st.info("Aucun groupe n'atteint le seuil de répondants pour cette combinaison.")
+        st.info("No group reaches the respondent threshold for this combination.")
         masked_groups_notice(masked, config.MIN_N)
         return
     keep = (t.groupby("answer")["n"].sum().sort_values(ascending=False).head(int(top)).index)
@@ -103,8 +104,8 @@ def explore_block(pop: pd.DataFrame, questions: dict[str, tuple[str, bool]], lab
     bases = t.groupby("group", observed=True)["base"].first()
     t["group"] = [f"{g} (n = {bases[g]})" for g in t["group"]]
     fig = charts.heatmap_share(
-        t, "group", "answer", "share", f"{q} selon « {b.lower()} »",
+        t, "group", "answer", "share", f"{q} by {b.lower()}",
         charts.source_note(2026, label, int(bases.sum()),
-                           "part des répondants de chaque groupe" + (" ; choix multiples" if multi else "")))
-    show_figure(fig, "Lecture : chaque case = part des répondants du groupe (ligne) qui ont choisi la modalité (colonne).")
+                           "share of respondents in each group" + ("; multi-select" if multi else "")))
+    show_figure(fig, "How to read: each cell = share of the group's respondents (row) who chose the answer (column).")
     masked_groups_notice(masked, config.MIN_N)

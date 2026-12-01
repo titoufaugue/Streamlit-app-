@@ -43,8 +43,8 @@ NO_AI_2026 = "I don’t use AI tools"
 # --- Textes de traçabilité ---------------------------------------------------
 SOURCE = "Stack Overflow Developer Survey"
 VOLUNTEER_NOTE = (
-    "répondants volontaires d'un sondage en ligne, "
-    "non représentatifs de l'ensemble des développeurs"
+    "volunteer respondents to an online survey, "
+    "not representative of all developers"
 )
 
 # --- Couleurs : gris pour le contexte, une seule couleur vive pour l'élément clé

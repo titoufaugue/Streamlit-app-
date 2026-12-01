@@ -8,55 +8,55 @@ import pandas as pd
 from soai import config, metrics
 
 STATUS_COLUMNS: dict[str, str] = {
-    "AIWorkCurrentlyUse": "Utilisent déjà",
-    "AIWorkExpectMore": "En veulent plus",
-    "AIWorkExpectLess": "En veulent moins",
-    "AIWorkDoNotPlanToUse": "N'envisagent pas",
-    "AIWorkNotInWorkflow": "Hors de leur travail",
+    "AIWorkCurrentlyUse": "Already use it",
+    "AIWorkExpectMore": "Want more",
+    "AIWorkExpectLess": "Want less",
+    "AIWorkDoNotPlanToUse": "Do not plan to use",
+    "AIWorkNotInWorkflow": "Not part of their work",
 }
 TASK_FR: dict[str, str] = {
-    "Generating code in a familiar area": "Code dans un domaine connu",
-    "Generating code in an unfamiliar area": "Code dans un domaine inconnu",
-    "Debugging, troubleshooting, or refactoring code": "Débogage et refactorisation",
-    "Writing or improving tests": "Écriture de tests",
+    "Generating code in a familiar area": "Code in a familiar area",
+    "Generating code in an unfamiliar area": "Code in an unfamiliar area",
+    "Debugging, troubleshooting, or refactoring code": "Debugging and refactoring",
+    "Writing or improving tests": "Writing tests",
     "Writing documentation, comments, or knowledge base content": "Documentation",
-    "Answering straightforward technical questions": "Questions techniques simples",
-    "Answering complex or ambiguous technical questions": "Questions techniques complexes",
-    "Architecture or technical design exploration": "Exploration d'architecture",
-    "Understanding or onboarding to a new codebase": "Prise en main d'un code existant",
-    "Searching, summarizing, or interpreting internal knowledge": "Recherche dans la doc interne",
-    "Reviewing code, pull requests, or design decisions": "Revue de code",
-    "Analyzing data, logs, metrics, or query results": "Analyse de logs et de données",
-    "Finding or fixing security issues": "Sécurité (détection, correction)",
-    "Product, UX, or visual design": "Design produit / UX",
-    "Creating or configuring development/test environments": "Environnements de dev/test",
+    "Answering straightforward technical questions": "Simple technical questions",
+    "Answering complex or ambiguous technical questions": "Complex technical questions",
+    "Architecture or technical design exploration": "Architecture exploration",
+    "Understanding or onboarding to a new codebase": "Onboarding to a codebase",
+    "Searching, summarizing, or interpreting internal knowledge": "Searching internal docs",
+    "Reviewing code, pull requests, or design decisions": "Code review",
+    "Analyzing data, logs, metrics, or query results": "Analyzing logs and data",
+    "Finding or fixing security issues": "Security (finding, fixing)",
+    "Product, UX, or visual design": "Product / UX design",
+    "Creating or configuring development/test environments": "Dev/test environments",
     "Writing tickets, requirements, plans, or project updates": "Tickets, specs, plans",
-    "Writing emails, messages, summaries, or other communication": "E-mails et communication",
-    "Generating visual, audio, or multimedia elements": "Contenus multimédias",
-    "Deploying, operating, or troubleshooting production systems": "Production (déploiement, exploitation)",
+    "Writing emails, messages, summaries, or other communication": "Emails and communication",
+    "Generating visual, audio, or multimedia elements": "Multimedia content",
+    "Deploying, operating, or troubleshooting production systems": "Production (deploying, operating)",
 }
 FUNCTION_FR: dict[str, str] = {
-    "Writing, editing, or generating code": "Écrire du code",
-    "Debugging or troubleshooting": "Déboguer",
-    "Writing or maintaining tests": "Écrire des tests",
-    "Writing or updating documentation": "Documenter",
-    "Reviewing code, pull requests, or technical changes": "Relire du code",
-    "Making technical design or architecture decisions": "Décider de l'architecture",
-    "Investigating an incident, outage, or production issue": "Enquêter sur un incident",
-    "Planning, scoping, or estimating work": "Planifier, estimer",
-    "Finding or fixing security, privacy, or compliance issues": "Sécurité et conformité",
-    "Onboarding to a new project, tool, system, or codebase": "Prendre en main un projet",
-    "Answering questions from teammates, customers, users, or stakeholders": "Répondre aux questions",
-    "Changing production code, systems, or infrastructure": "Modifier la production",
-    "Maintaining dependencies, packages, or development environments": "Maintenir les dépendances",
-    "Analyzing data, reports, or business metrics": "Analyser des données",
-    "Monitoring systems, logs, metrics, or alerts": "Surveiller les systèmes",
-    "Deploying or releasing software": "Déployer",
-    "Coordinating work across teams or functions": "Coordonner les équipes",
+    "Writing, editing, or generating code": "Writing code",
+    "Debugging or troubleshooting": "Debugging",
+    "Writing or maintaining tests": "Writing tests",
+    "Writing or updating documentation": "Documenting",
+    "Reviewing code, pull requests, or technical changes": "Reviewing code",
+    "Making technical design or architecture decisions": "Architecture decisions",
+    "Investigating an incident, outage, or production issue": "Investigating incidents",
+    "Planning, scoping, or estimating work": "Planning, estimating",
+    "Finding or fixing security, privacy, or compliance issues": "Security and compliance",
+    "Onboarding to a new project, tool, system, or codebase": "Onboarding to a project",
+    "Answering questions from teammates, customers, users, or stakeholders": "Answering questions",
+    "Changing production code, systems, or infrastructure": "Changing production",
+    "Maintaining dependencies, packages, or development environments": "Maintaining dependencies",
+    "Analyzing data, reports, or business metrics": "Analyzing data",
+    "Monitoring systems, logs, metrics, or alerts": "Monitoring systems",
+    "Deploying or releasing software": "Deploying",
+    "Coordinating work across teams or functions": "Coordinating teams",
 }
 PHASES: dict[int, str] = {   # sous-questions du schéma (colonne `sub`) pour AIImpact_i / AISat_i
-    1: "Conception", 2: "Implémentation", 3: "Revue", 4: "Débogage / refactorisation",
-    5: "Documentation", 6: "Exploration d'architecture", 7: "Communication",
+    1: "Design", 2: "Implementation", 3: "Review", 4: "Debugging / refactoring",
+    5: "Documentation", 6: "Architecture exploration", 7: "Communication",
 }
 USEFUL = ("Useful", "Very useful")
 NOT_APPLICABLE = "Not applicable"
@@ -88,9 +88,9 @@ def deployment_map(pop: pd.DataFrame) -> pd.DataFrame:
     """Une ligne par tâche : part qui l'utilisent déjà (x), qui en veulent plus (y), qui la refusent."""
     m = task_matrix(pop)
     pv = m.pivot_table(index=["task", "label"], columns="status", values="share").reset_index()
-    pv = pv.rename(columns={"Utilisent déjà": "current", "En veulent plus": "more",
-                            "N'envisagent pas": "refuse", "En veulent moins": "less",
-                            "Hors de leur travail": "not_in_workflow"})
+    pv = pv.rename(columns={"Already use it": "current", "Want more": "more",
+                            "Do not plan to use": "refuse", "Want less": "less",
+                            "Not part of their work": "not_in_workflow"})
     pv["base"] = int(m["base"].iloc[0])
     pv["potential"] = pv["current"] + pv["more"]
     return pv.sort_values("potential", ascending=False).reset_index(drop=True)
