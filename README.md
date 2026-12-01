@@ -1,5 +1,7 @@
 # Stack Overflow 2026 × AI: a benchmark for the "AI Delivery Plan 2027"
 
+**Live app:** https://trelavisualisation.streamlit.app
+
 A Streamlit app that analyzes the **Stack Overflow Developer Survey 2026** (with a harmonized comparison to 2025)
 for **Claire Lefèvre, CTO of Altaïs Conseil** (a fictional French IT services firm with 3,000 consultants). On
 14 January 2027, she asks the executive committee to vote on her plan for rolling out AI in the development teams.
